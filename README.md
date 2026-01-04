@@ -91,7 +91,114 @@ The notebook will:
 
 ## Next Steps  
 
-- **Task 2**: Build chunking and embedding pipeline on a stratified sample (~10–15K complaints)  
+- **Task 2**: Build chunking and embedding pipeline on a stratified sample (~10–15K complaints)
+- Task 2: Text Chunking, Embedding, and Vector Store Indexing
+Objective
+
+The goal of Task 2 is to convert cleaned CFPB complaint narratives into a format suitable for efficient semantic search. This task prepares the data for a Retrieval-Augmented Generation (RAG) pipeline by chunking text, generating embeddings, and indexing them in a vector database.
+
+Overview of the Approach
+
+This task consists of four main steps:
+
+Stratified Sampling
+
+Text Chunking
+
+Embedding Generation
+
+Vector Store Indexing
+
+Each step is implemented in a reproducible Jupyter Notebook.
+
+1. Stratified Sampling
+
+A stratified sample of approximately 12,000 complaints is created from the cleaned dataset.
+
+Sampling is performed proportionally across all product categories to preserve the original data distribution.
+
+This ensures fair representation of each product while keeping the dataset computationally manageable.
+
+2. Text Chunking Strategy
+
+Long complaint narratives are split into smaller chunks to improve embedding quality.
+
+A custom chunking function is used to divide text into fixed-size chunks.
+
+Chunking prevents loss of semantic information that can occur when embedding very long documents as a single vector.
+
+Each chunk is treated as an independent unit for embedding and retrieval.
+
+3. Embedding Model Choice
+
+The embedding model used is:
+sentence-transformers/all-MiniLM-L6-v2
+
+This model was chosen because:
+
+It provides strong semantic representations for short and medium-length text.
+
+It is computationally efficient and well-suited for large-scale embedding.
+
+It is widely used and recommended for semantic search and RAG systems.
+
+4. Vector Store Indexing
+
+Embeddings are stored using ChromaDB, a persistent vector database.
+
+Each vector is saved along with metadata, including:
+
+Complaint ID
+
+Product category
+
+Chunk index
+
+Metadata allows retrieved chunks to be traced back to their original complaints.
+
+The vector store is persisted locally and can be reused without re-embedding.
+
+Project Structure
+task-2/
+│
+├── task2_chunking_embedding_indexing.ipynb
+├── vector_store/
+│   └── sample_index/
+├── requirements.txt
+└── README.md
+
+Requirements
+
+Install dependencies using:
+
+pip install -r requirements.txt
+
+
+Main libraries used:
+
+pandas
+
+numpy
+
+sentence-transformers
+
+torch
+
+chromadb
+
+scikit-learn
+
+tqdm
+
+Output
+
+A persisted vector store containing complaint embeddings and metadata.
+
+The system is ready for semantic retrieval and RAG integration in Task 3.
+
+Next Step
+
+➡️ Task 3: Retrieval and RAG Pipeline Implementation 
 - **Task 3–4**: Use pre-built embeddings and vector store to develop the full RAG chatbot and UI  
 
 **Branch for Task 1**: `task-1`  
