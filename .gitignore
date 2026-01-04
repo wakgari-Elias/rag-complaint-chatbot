@@ -1,0 +1,83 @@
+# Python and Virtual Environment
+venv/
+.env
+.env.*
+*.venv
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+*.ipynb_checkpoints/
+
+# Jupyter Notebook backups (when saving)
+*~.ipynb
+
+# Python cache and build
+dist/
+build/
+*.egg-info/
+*.eggs/
+*.egg
+
+# Data files (raw and large processed files - adjust as needed)
+data/raw/*.csv
+data/raw/*.zip
+data/raw/*.json
+data/processed/*.csv
+data/processed/*.parquet
+!data/processed/filtered_complaints.csv  # Keep this one in git if it's small and needed for demo
+
+# Vector store (usually large, don't commit)
+vector_store/
+vector_store/*
+!vector_store/.gitkeep  # Optional: keep an empty file to track the folder
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+
+# Pytest and testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Gradio/Streamlit cache
+.gradio/
+.streamlit/
+
+# Hugging Face cache (if you use transformers later)
+~/.cache/huggingface/
+.cache/
+
+# MacOS
+.DS_Store
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Optional: If you add large embedding files later
+*.parquet
+*.faiss
+*.chroma
+*.pkl
