@@ -204,3 +204,83 @@ Next Step
 **Branch for Task 1**: `task-1`  
 
 
+# Task 3 & Task 4 – RAG Pipeline & Interactive Chat Interface
+
+## Overview
+
+These tasks complete the core Retrieval-Augmented Generation (RAG) system for CrediTrust Financial's complaint analysis tool:
+
+- **Task 3**: Implements the full RAG logic (retrieval + generation + evaluation)
+- **Task 4**: Builds a user-friendly Gradio web interface for non-technical users (e.g. Product Managers)
+
+The system allows asking natural-language questions about customer complaints and returns concise, evidence-based answers grounded in real CFPB data.
+
+### Key Features
+
+- Semantic retrieval from FAISS vector store (using `all-MiniLM-L6-v2` embeddings)
+- Generation with Phi-3-mini-4k-instruct (or GGUF quantized version for CPU efficiency)
+- Streaming responses (token-by-token appearance)
+- Display of retrieved source chunks with metadata (complaint ID, product category, relevance score)
+- Trust & transparency: every answer shows exactly which complaint excerpts were used
+
+## Task 3 – RAG Core Pipeline
+
+### Main Files
+
+- `notebooks/03_rag_pipeline_proto.ipynb`  
+  Prototype exploration and debugging of retrieval + generation
+
+- `notebooks/03_vector_store_ingest_test.ipynb`  
+  Tests ingestion and basic search on the sample vector store
+
+- `scripts/rag_pipeline.py`  
+  Core RAG logic module (importable function: `run_rag_query(query)`)
+
+- `scripts/ingest_precomputed_vectors.py`  
+  Optional script to load & validate pre-built embeddings (for full dataset)
+
+### How the RAG Works
+
+1. **Query Embedding** → `SentenceTransformer` encodes user question
+2. **Retrieval** → FAISS returns top-5 most similar chunks (cosine similarity)
+3. **Prompt Construction** → Builds strict "use only context" prompt with retrieved excerpts
+4. **Generation** → Phi-3-mini generates answer (streaming supported)
+5. **Output** → Answer + formatted sources (with product category & complaint ID)
+
+### Evaluation Highlights
+
+Qualitative testing on 8 representative questions across products:
+
+| # | Question Example                              | Relevance (1-5) | Hallucination | Completeness | Notes                              |
+|---|-----------------------------------------------|-----------------|---------------|--------------|------------------------------------|
+| 1 | Why are people unhappy with credit cards?     | 5               | None          | High         | Clear themes: fees, fraud          |
+| 2 | Common issues in personal loans?              | 4               | Minor         | Good         | Good coverage, some context noise  |
+| 3 | Compare savings account vs money transfer complaints | 5         | None          | Excellent    | Metadata filtering works well      |
+| ... | ...                                         | ...             | ...           | ...          | ...                                |
+
+Full evaluation table in `notebooks/03_rag_pipeline_proto.ipynb`.
+
+## Task 4 – Interactive Gradio Chat Interface
+
+### Main File
+
+- `app.py`  
+  Complete Gradio application (run with `python app.py`)
+
+### Features Implemented
+
+- Clean chat-style interface with question input box
+- **Ask** button to trigger RAG query
+- **Streaming** response (answer appears gradually)
+- **Sources panel** below answer showing top retrieved chunks + metadata
+- **Clear** button to reset conversation
+- Professional theme (Soft) suitable for internal CrediTrust users
+
+### How to Run
+
+```bash
+# Activate virtual environment
+# cd to project root
+
+pip install -r requirements.txt          # if not already done
+python app.py
